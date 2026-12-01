@@ -212,7 +212,7 @@ function draw() {
   if (!n) {
     ctx.fillStyle = "rgba(255,255,255,0.75)";
     ctx.font = `italic 400 56px ${FONT}`;
-    ctx.fillText("Record a sound to grow a tree", W / 2, Y(0.8));
+    ctx.fillText("Record a voice to grow a tree", W / 2, Y(0.8));
   }
 }
 
