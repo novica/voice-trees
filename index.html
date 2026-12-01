@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Tree Card</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=noto-serif-display:400,400i,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Sound tree card</h1>
+  <p class="hint">Record a word or a sentence (or load an audio file). Each sound grows one tree: time runs from the star down, and the branches are the waveform of the recording.</p>
+
+  <canvas id="card" lang="mk" width="2100" height="1500" aria-label="Christmas card with trees drawn from recorded sounds"></canvas>
+
+  <fieldset>
+    <legend>Card text</legend>
+    <label>Title <input type="text" id="title" value="Merry Christmas!"></label>
+    <label>Bottom line <input type="text" id="subtitle" value="trees grown from our voices"></label>
+    <label class="check"><input type="checkbox" id="shaped"> Shape the sound like a fir tree (off: draw the recording as it is)</label>
+  </fieldset>
+
+  <fieldset id="trees">
+    <legend>Trees</legend>
+  </fieldset>
+
+  <div class="bar">
+    <button id="add">Add tree</button>
+    <button id="download" class="primary">Download PNG</button>
+  </div>
+</main>
+
+<template id="tree-row">
+  <div class="row">
+    <label>Name under tree <input type="text" class="label"></label>
+    <label>Text on card (e.g. what was said) <input type="text" class="text"></label>
+    <div class="actions">
+      <button class="record">Record</button>
+      <label class="file">Load file<input type="file" accept="audio/*"></label>
+      <button class="remove" title="Remove tree">✕</button>
+    </div>
+    <div class="status">No sound yet.</div>
+  </div>
+</template>
+
+</body>
+</html>
