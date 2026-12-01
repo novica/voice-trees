@@ -298,7 +298,7 @@ document.getElementById("download").addEventListener("click", () => {
   canvas.toBlob((blob) => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "sound-tree-card.png";
+    a.download = "voice-tree-card.png";
     a.click();
     URL.revokeObjectURL(a.href);
   });
