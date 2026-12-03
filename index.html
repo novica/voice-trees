@@ -30,7 +30,11 @@
     <legend>Card text</legend>
     <label>Title <input type="text" id="title" value="Merry Christmas!"></label>
     <label>Bottom line <input type="text" id="subtitle" value="trees grown from our voices"></label>
-    <label class="check"><input type="checkbox" id="shaped" checked> Shape the voice like a fir tree (off: draw the recording as it is)</label>
+    <label class="toggle">
+      <input type="checkbox" id="shaped" checked>
+      <span class="toggle-track" aria-hidden="true"></span>
+      <span>Shape the voice like a fir tree <small>(off: draw the recording as it is)</small></span>
+    </label>
   </fieldset>
 
   <fieldset id="trees">

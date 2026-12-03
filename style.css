@@ -70,7 +70,54 @@ button:hover, .file:hover { background: #1f4478; }
 button.rec { background: #8b1e2d; border-color: #b33a4a; }
 button.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600; }
 .file input { display: none; }
-label.check { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--paper); }
+.toggle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--paper);
+  cursor: pointer;
+}
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.toggle-track {
+  flex: 0 0 42px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #2a3d5e;
+  transition: background 150ms ease;
+}
+.toggle-track::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms ease;
+}
+.toggle input:checked + .toggle-track {
+  background: var(--gold);
+}
+.toggle input:checked + .toggle-track::after {
+  transform: translateX(18px);
+  background: var(--ink);
+}
+.toggle input:focus-visible + .toggle-track {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+.toggle small {
+  display: block;
+  margin-top: 2px;
+  color: #aab6c8;
+}
 .bar { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 640px) {
   .row { grid-template-columns: 1fr; }
