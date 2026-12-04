@@ -6,6 +6,28 @@ const GREENS = ["#90EE90", "#3CB371", "#2E8B57", "#31a354", "#74c476", "#c7e9c0"
 const ORNAMENTS = ["#d7263d", "#f4c430", "#e0e0ff", "#ff7f11"];
 const INK = "#0b1d3a";
 const FONT = '"Noto Serif Display", Georgia, serif';
+const BACKGROUNDS = {
+  night: {
+    sky: INK, snow: "rgba(255,255,255,0.6)", ground: "#eef3fb",
+    title: "#ffd23f", label: INK, quote: "#8b1e2d", subtitle: "#5a6b85",
+    empty: "rgba(255,255,255,0.75)",
+  },
+  "winter-dawn": {
+    sky: ["#a9d8f2", "#f7d9b5"], snow: "rgba(255,255,255,0.7)", ground: "#f6f7ed",
+    title: "#183653", label: "#183653", quote: "#8b1e2d", subtitle: "#52657a",
+    empty: "rgba(24,54,83,0.75)",
+  },
+  aurora: {
+    sky: ["#081b3a", "#25345d"], snow: "rgba(255,255,255,0.6)", ground: "#eef3fb",
+    title: "#ffd23f", label: INK, quote: "#8b1e2d", subtitle: "#5a6b85",
+    empty: "rgba(255,255,255,0.75)",
+  },
+  "snowy-day": {
+    sky: ["#d9efff", "#9fc9e8"], snow: "rgba(255,255,255,0.85)", ground: "#ffffff",
+    title: "#183653", label: "#183653", quote: "#8b1e2d", subtitle: "#52657a",
+    empty: "rgba(24,54,83,0.75)",
+  },
+};
 
 const canvas = document.getElementById("card");
 const ctx = canvas.getContext("2d");
@@ -14,6 +36,7 @@ if ("lang" in ctx) ctx.lang = "mk";
 const titleInput = document.getElementById("title");
 const subtitleInput = document.getElementById("subtitle");
 const shapedInput = document.getElementById("shaped");
+const backgroundInput = document.getElementById("background");
 const treesBox = document.getElementById("trees");
 
 // Each tree: { label, text, bins ({ lo, hi } | null), el (row element) }
@@ -120,11 +143,34 @@ function draw() {
   const unitX = W / (xr[1] - xr[0]);
   const centre = grown.map((_, i) => i + 1 + (slots - n) / 2);
   const rand = rng(2026);
+  const background = BACKGROUNDS[backgroundInput.value];
 
   // Sky and snowfall
-  ctx.fillStyle = INK;
+  if (background.sky instanceof Array) {
+    const gradient = ctx.createLinearGradient(0, 0, 0, H);
+    gradient.addColorStop(0, background.sky[0]);
+    gradient.addColorStop(1, background.sky[1]);
+    ctx.fillStyle = gradient;
+  } else {
+    ctx.fillStyle = background.sky;
+  }
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(255,255,255,0.6)";
+  if (backgroundInput.value === "winter-dawn") {
+    const glow = ctx.createRadialGradient(W / 2, H * 0.53, 10, W / 2, H * 0.53, W * 0.48);
+    glow.addColorStop(0, "rgba(255,228,175,0.65)");
+    glow.addColorStop(1, "rgba(255,228,175,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+  } else if (backgroundInput.value === "aurora") {
+    for (const [x, color] of [[W * 0.32, "rgba(50,220,165,0.28)"], [W * 0.68, "rgba(170,105,240,0.25)"]]) {
+      const glow = ctx.createRadialGradient(x, H * 0.25, 10, x, H * 0.25, W * 0.35);
+      glow.addColorStop(0, color);
+      glow.addColorStop(1, "rgba(20,80,130,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+  ctx.fillStyle = background.snow;
   for (let i = 0; i < 500; i++) {
     const r = 1.5 + 9 * Math.min(-Math.log(1 - rand()) / 3, 1);
     ctx.beginPath();
@@ -139,7 +185,7 @@ function draw() {
   }
 
   // Snowy ground
-  ctx.fillStyle = "#eef3fb";
+  ctx.fillStyle = background.ground;
   ctx.beginPath();
   for (let k = 0; k <= 200; k++) {
     const x = xr[0] + ((xr[1] - xr[0]) * k) / 200;
@@ -187,30 +233,30 @@ function draw() {
   // Text
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "#ffd23f";
+  ctx.fillStyle = background.title;
   ctx.font = `700 150px ${FONT}`;
   ctx.fillText(titleInput.value, W / 2, Y(1.58), W * 0.94);
 
   grown.forEach((t, i) => {
     const x = X(centre[i]);
-    ctx.fillStyle = INK;
+    ctx.fillStyle = background.label;
     ctx.font = `400 64px ${FONT}`;
     ctx.fillText(t.label, x, Y(0.0), unitX * 0.95);
 
     if (t.text.trim()) {
-      ctx.fillStyle = "#8b1e2d";
+      ctx.fillStyle = background.quote;
       ctx.font = `italic 400 44px ${FONT}`;
       const lines = wrap(`“${t.text.trim()}”`, unitX * 0.92);
       lines.forEach((line, k) => ctx.fillText(line, x, Y(-0.12) + k * 50, unitX * 0.95));
     }
   });
 
-  ctx.fillStyle = "#5a6b85";
+  ctx.fillStyle = background.subtitle;
   ctx.font = `italic 400 44px ${FONT}`;
   ctx.fillText(subtitleInput.value, W / 2, Y(-0.43), W * 0.94);
 
   if (!n) {
-    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.fillStyle = background.empty;
     ctx.font = `italic 400 56px ${FONT}`;
     ctx.fillText("Record a voice to grow a tree", W / 2, Y(0.8));
   }
@@ -294,6 +340,7 @@ document.getElementById("add").addEventListener("click", () => addTree());
 titleInput.addEventListener("input", draw);
 subtitleInput.addEventListener("input", draw);
 shapedInput.addEventListener("change", draw);
+backgroundInput.addEventListener("change", draw);
 document.getElementById("download").addEventListener("click", () => {
   canvas.toBlob((blob) => {
     const a = document.createElement("a");

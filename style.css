@@ -45,6 +45,15 @@ input[type="text"] {
   color: var(--paper);
   width: 100%;
 }
+select {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #2a3d5e;
+  background: #10284d;
+  color: var(--paper);
+  width: 100%;
+}
 .row {
   display: grid;
   grid-template-columns: 1fr 2fr auto;
