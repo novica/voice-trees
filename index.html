@@ -24,34 +24,38 @@
   <h1>Voice tree card</h1>
   <p class="hint">Record a word or a sentence (or load an audio file). Each voice grows one tree. Time runs from the star down, and the branches are the waveform of the recording.</p>
 
-  <canvas id="card" lang="mk" width="2100" height="1500" aria-label="Christmas card with trees drawn from recorded voices"></canvas>
+  <div class="workspace">
+    <canvas id="card" lang="mk" width="2100" height="1500" aria-label="Christmas card with trees drawn from recorded voices"></canvas>
 
-  <fieldset>
-    <legend>Card text</legend>
-    <label>Title <input type="text" id="title" value="Merry Christmas!"></label>
-    <label>Bottom line <input type="text" id="subtitle" value="trees grown from our voices"></label>
-    <label>Background
-      <select id="background">
-        <option value="night">Starry night</option>
-        <option value="winter-dawn">Winter dawn</option>
-        <option value="aurora">Aurora</option>
-        <option value="snowy-day">Snowy day</option>
-      </select>
-    </label>
-    <label class="toggle">
-      <input type="checkbox" id="shaped" checked>
-      <span class="toggle-track" aria-hidden="true"></span>
-      <span>Shape the voice like a fir tree <small>(off: draw the recording as it is)</small></span>
-    </label>
-  </fieldset>
+    <div class="controls">
+      <fieldset>
+        <legend>Card text</legend>
+        <label>Title <input type="text" id="title" value="Merry Christmas!"></label>
+        <label>Bottom line <input type="text" id="subtitle" value="trees grown from our voices"></label>
+        <label>Background
+          <select id="background">
+            <option value="night">Starry night</option>
+            <option value="winter-dawn">Winter dawn</option>
+            <option value="aurora">Aurora</option>
+            <option value="snowy-day">Snowy day</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="shaped" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>Shape the voice like a fir tree <small>(off: draw the recording as it is)</small></span>
+        </label>
+      </fieldset>
 
-  <fieldset id="trees">
-    <legend>Trees</legend>
-  </fieldset>
+      <fieldset id="trees">
+        <legend>Trees</legend>
+      </fieldset>
 
-  <div class="bar">
-    <button id="add">Add tree</button>
-    <button id="download" class="primary">Download PNG</button>
+      <div class="bar">
+        <button id="add">Add tree</button>
+        <button id="download" class="primary">Download PNG</button>
+      </div>
+    </div>
   </div>
 </main>
 

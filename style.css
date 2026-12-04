@@ -27,6 +27,15 @@ canvas {
   border-radius: 6px;
   box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
 }
+.workspace {
+  display: grid;
+  gap: 16px;
+}
+.controls {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
 fieldset {
   border: 1px solid #2a3d5e;
   border-radius: 6px;
@@ -63,6 +72,7 @@ select {
   border-bottom: 1px solid #1d3257;
 }
 .row:last-of-type { border-bottom: 0; }
+.controls .row { grid-template-columns: 1fr; }
 .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .status { grid-column: 1 / -1; font-size: 0.8rem; color: #aab6c8; }
 button, .file {
@@ -128,6 +138,9 @@ button.primary { background: var(--gold); color: var(--ink); border-color: var(-
   color: #aab6c8;
 }
 .bar { display: flex; gap: 8px; flex-wrap: wrap; }
-@media (max-width: 640px) {
-  .row { grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    align-items: start;
+  }
 }
