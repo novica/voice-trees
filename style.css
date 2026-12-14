@@ -24,7 +24,8 @@ footer {
   margin: 0 auto;
   padding: 0 16px 16px;
   color: #aab6c8;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  text-align: center;
 }
 footer p { margin: 0; }
 footer a { color: var(--gold); }
