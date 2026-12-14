@@ -19,6 +19,15 @@ main {
   display: grid;
   gap: 16px;
 }
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 16px;
+  color: #aab6c8;
+  font-size: 0.85rem;
+}
+footer p { margin: 0; }
+footer a { color: var(--gold); }
 h1 { font-family: "Noto Serif Display", Georgia, serif; color: var(--gold); margin: 8px 0 0; }
 p.hint { color: #aab6c8; margin: 0; }
 canvas {
